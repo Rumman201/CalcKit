@@ -6,7 +6,6 @@ import android.content.Context;
 import android.media.AudioManager;
 import android.os.Bundle;
 import android.view.HapticFeedbackConstants;
-import android.view.SoundEffectConstants;
 import android.view.View;
 import android.widget.Button;
 import android.widget.Toast;
@@ -57,7 +56,7 @@ public class MainActivity extends AppCompatActivity {
             view.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP);
         }
         if (prefs.isSoundEnabled() && audioManager != null) {
-            audioManager.playSoundEffect(SoundEffectConstants.CLICK);
+            audioManager.playSoundEffect(AudioManager.FX_KEY_CLICK);
         }
     }
 

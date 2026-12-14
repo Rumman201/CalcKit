@@ -125,10 +125,10 @@ public class CalculatorTest {
         engine.evaluate(new BigDecimal("100"));
         engine.setOperator("+");
         BigDecimal pct = engine.calculatePercentage(new BigDecimal("10"));
-        assertEquals(new BigDecimal("10"), pct);
+        assertEquals(0, new BigDecimal("10").compareTo(pct));
 
         BigDecimal total = engine.evaluate(pct);
-        assertEquals(new BigDecimal("110"), total);
+        assertEquals(0, new BigDecimal("110").compareTo(total));
     }
 
     @Test
@@ -136,10 +136,10 @@ public class CalculatorTest {
         engine.evaluate(new BigDecimal("50"));
         engine.setOperator("−");
         BigDecimal pct = engine.calculatePercentage(new BigDecimal("20"));
-        assertEquals(new BigDecimal("10"), pct);
+        assertEquals(0, new BigDecimal("10").compareTo(pct));
 
         BigDecimal total = engine.evaluate(pct);
-        assertEquals(new BigDecimal("40"), total);
+        assertEquals(0, new BigDecimal("40").compareTo(total));
     }
 
     @Test
@@ -251,13 +251,13 @@ public class CalculatorTest {
 
         engine.memoryStore(new BigDecimal("50"));
         assertTrue(engine.hasMemory());
-        assertEquals(new BigDecimal("50"), engine.memoryRecall());
+        assertEquals(0, new BigDecimal("50").compareTo(engine.memoryRecall()));
 
         engine.memoryAdd(new BigDecimal("20"));
-        assertEquals(new BigDecimal("70"), engine.memoryRecall());
+        assertEquals(0, new BigDecimal("70").compareTo(engine.memoryRecall()));
 
         engine.memorySubtract(new BigDecimal("30"));
-        assertEquals(new BigDecimal("40"), engine.memoryRecall());
+        assertEquals(0, new BigDecimal("40").compareTo(engine.memoryRecall()));
 
         engine.memoryClear();
         assertFalse(engine.hasMemory());
